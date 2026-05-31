@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme 4 · Connected Study Map — Organizations, Leadership & Justice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0e12; --bg2:#13141a; --panel:#171922; --panel2:#1c1f2a;
+    --ink:#e9e6dd; --ink-soft:#b7b3a8; --ink-dim:#85827a;
+    --line:#2b2e3a; --line-soft:#23262f;
+    --gold:#c9a646; --gold-dim:#9c7f33;
+    /* branch colours */
+    --b0:#c9a646;  /* Foundations — gold */
+    --b1:#4fb0a5;  /* Teams — teal */
+    --b2:#e0895b;  /* Creativity — terracotta */
+    --b3:#9a8ad6;  /* Leadership — periwinkle */
+    --b4:#a7b56a;  /* Justice — sage */
+    --b5:#6fa3ce;  /* Negotiation — dusty blue */
+    --warn:#cf7866; /* mistakes — clay red */
+    --r:14px;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'DM Sans',-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(201,166,70,.06), transparent 60%),
+      radial-gradient(900px 600px at -10% 20%, rgba(111,163,206,.05), transparent 55%),
+      var(--bg);
+    color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HEADER ---------- */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,14,18,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{max-width:1080px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brandmark{font-family:var(--serif);font-weight:600;font-size:1.18rem;letter-spacing:.3px;color:var(--ink);white-space:nowrap}
+  .brandmark .c{color:var(--gold)}
+  .legend{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+  .chip{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;
+    background:var(--panel);transition:.18s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .chip:hover{color:var(--ink);transform:translateY(-1px)}
+  .chip .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:64px 0 30px;text-align:center;position:relative}
+  .eyebrow{font-size:.74rem;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.02;margin:0 0 6px;color:#fbf6ea}
+  .hero h1 .amp{color:var(--gold);font-style:italic;font-weight:600}
+  .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--ink-soft);margin-top:8px}
+  .hero .meta{margin-top:18px;font-size:.82rem;color:var(--ink-dim);letter-spacing:.5px}
+  .hero .meta b{color:var(--ink-soft);font-weight:600}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);max-width:520px;margin:26px auto}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:30px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1;color:var(--gold);opacity:.55}
+  .sec-title{font-family:var(--serif);font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:600;color:#fbf6ea;margin:0}
+  .sec-kick{color:var(--ink-soft);font-size:.96rem;margin:2px 0 22px;max-width:760px}
+
+  /* ---------- PANEL / BOX ---------- */
+  .panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin:16px 0}
+  .panel h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:0 0 8px;color:#fbf6ea;letter-spacing:.3px}
+  .panel p{margin:0 0 10px;color:var(--ink)}
+  .panel p:last-child{margin-bottom:0}
+  .lbl{display:inline-block;font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+    padding:3px 10px;border-radius:6px;margin-bottom:10px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:780px){.grid2{grid-template-columns:1fr}}
+
+  .story p{font-size:1.04rem;line-height:1.75}
+  .story p .key{color:var(--gold);font-weight:600;font-style:italic}
+  .story .lead{font-family:var(--serif);font-size:1.5rem;line-height:1.4;color:#fbf6ea;font-style:italic;margin-bottom:16px}
+
+  /* ---------- MIND MAP ---------- */
+  .mapwrap{background:linear-gradient(180deg,#101119,#0c0d12);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:16px 0;overflow-x:auto}
+  svg.mindmap{display:block;width:100%;height:auto;min-width:560px}
+  .mm-central{font-family:var(--serif);font-weight:700;fill:#fbf6ea}
+  .mm-branch{font-family:var(--sans);font-weight:700;font-size:15px}
+  .mm-sub{font-family:var(--sans);font-weight:400;font-size:11.5px;fill:var(--ink-soft)}
+  .mm-cap{font-family:var(--sans);font-size:10px;fill:var(--ink-dim);letter-spacing:1px;text-transform:uppercase}
+
+  /* ---------- BRANCH SECTION ---------- */
+  .branch{margin-top:30px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .branch-head{padding:16px 22px;border-left:6px solid var(--bc);background:linear-gradient(90deg,var(--bc-faint),transparent 70%)}
+  .branch-head .tag{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bc)}
+  .branch-head h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:3px 0 0;color:#fbf6ea}
+  .branch-intro{padding:14px 22px 4px;color:var(--ink-soft);font-size:.98rem;line-height:1.7;border-bottom:1px dashed var(--line)}
+  .branch-intro b{color:var(--ink);font-weight:600}
+  .branch-body{padding:16px 18px 20px}
+
+  /* ---------- CONCEPT CARD ---------- */
+  .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--bc);border-radius:10px;margin:11px 0;overflow:hidden;transition:.2s}
+  .card:hover{border-color:var(--bc);box-shadow:0 6px 22px rgba(0,0,0,.3)}
+  .card-head{display:flex;align-items:center;gap:13px;padding:13px 16px;cursor:pointer;user-select:none}
+  .badge{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--serif);
+    font-weight:700;font-size:1rem;color:#0d0e12;background:var(--bc)}
+  .card-title{font-family:var(--serif);font-weight:600;font-size:1.28rem;color:#fbf6ea;flex:1;line-height:1.2}
+  .toggle{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+    color:var(--ink-soft);font-size:1.1rem;transition:.2s}
+  .card.open .toggle{transform:rotate(45deg);color:var(--bc);border-color:var(--bc)}
+  .card-def{padding:0 16px 13px 59px;color:var(--ink);font-size:.97rem}
+  .card-def .deflbl{color:var(--bc);font-weight:700;font-size:.7rem;letter-spacing:1.2px;text-transform:uppercase;margin-right:7px}
+  .card-body{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 16px 0 59px}
+  .card.open .card-body{max-height:1400px}
+  .field{margin:0 0 12px}
+  .field .fl{font-size:.7rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-dim);margin-bottom:3px}
+  .field .ft{color:var(--ink-soft);font-size:.95rem;line-height:1.65}
+  .exam{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:4px 0 14px}
+  .exam .ql{font-size:.68rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .exam .q{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#fbf6ea;margin-bottom:9px;line-height:1.4}
+  .exam .al{font-size:.68rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--b4);margin-bottom:3px}
+  .exam .a{color:var(--ink);font-size:.93rem;line-height:1.62}
+  .thread{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;background:rgba(201,166,70,.05);
+    border-radius:8px;border:1px dashed var(--line);margin-bottom:14px}
+  .thread .arr{color:var(--bc);font-weight:700;flex:none}
+  .thread .tt{font-size:.86rem;color:var(--ink-soft);font-style:italic;line-height:1.5}
+  .thread .tt b{color:var(--ink);font-style:normal;font-weight:600}
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0}
+  .btn{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.4px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 15px;cursor:pointer;transition:.18s}
+  .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- MISTAKES ---------- */
+  .mcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .mcard .mhead{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#fbf6ea;display:flex;gap:9px;align-items:baseline;margin-bottom:8px}
+  .mcard .x{color:var(--warn);font-weight:700}
+  .mrow{margin:7px 0}
+  .mrow .ml{font-size:.68rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-right:7px}
+  .why .ml{color:var(--warn)}
+  .fix .ml{color:var(--b4)}
+  .mrow .mt{color:var(--ink-soft);font-size:.94rem}
+  .mrow.fix .mt{color:var(--ink)}
+
+  /* ---------- TABLES ---------- */
+  .tbl-scroll{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--r)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+  caption{text-align:left;font-family:var(--serif);font-size:1.3rem;color:#fbf6ea;padding:14px 16px 4px;font-weight:600}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--gold);font-family:var(--sans);font-weight:700;font-size:.72rem;
+    letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+  td:first-child{color:#fbf6ea;font-weight:600}
+  .tc-i{color:var(--b3)}.tc-c{color:var(--b1)}
+
+  /* ---------- CHECKLIST ---------- */
+  .chk{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);
+    border-radius:10px;background:var(--panel);margin:8px 0;cursor:pointer;transition:.16s}
+  .chk:hover{border-color:var(--gold)}
+  .chk .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--ink-dim);display:grid;place-items:center;
+    margin-top:1px;transition:.16s;font-size:.85rem;color:#0d0e12;font-weight:700}
+  .chk.done .box{background:var(--b4);border-color:var(--b4)}
+  .chk.done .box::after{content:"✓"}
+  .chk .ctxt{color:var(--ink);font-size:.95rem;line-height:1.5}
+  .chk.done .ctxt{color:var(--ink-dim);text-decoration:line-through}
+  .progress{height:8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:6px 0 16px}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--b4));transition:width .3s}
+
+  footer{padding:46px 0 60px;text-align:center;color:var(--ink-dim);font-size:.82rem;border-top:1px solid var(--line);margin-top:40px}
+  footer .fq{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold);max-width:680px;margin:0 auto 14px;line-height:1.4}
+
+  .fade{opacity:0;transform:translateY(14px);animation:fu .7s ease forwards}
+  @keyframes fu{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <span class="brandmark"><span class="c">◆</span> Theme 4 — Connected Study Map</span>
+    <nav class="legend">
+      <a class="chip" href="#map"><span class="dot" style="background:var(--gold)"></span>Big Picture</a>
+      <a class="chip" href="#b0"><span class="dot" style="background:var(--b0)"></span>Foundations</a>
+      <a class="chip" href="#b1"><span class="dot" style="background:var(--b1)"></span>Teams</a>
+      <a class="chip" href="#b2"><span class="dot" style="background:var(--b2)"></span>Creativity</a>
+      <a class="chip" href="#b3"><span class="dot" style="background:var(--b3)"></span>Leadership</a>
+      <a class="chip" href="#b4"><span class="dot" style="background:var(--b4)"></span>Justice</a>
+      <a class="chip" href="#b5"><span class="dot" style="background:var(--b5)"></span>Negotiation</a>
+      <a class="chip" href="#mistakes"><span class="dot" style="background:var(--warn)"></span>Pitfalls</a>
+      <a class="chip" href="#checklist"><span class="dot" style="background:#fff"></span>Checklist</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero fade">
+    <div class="eyebrow">Cultural Psychology · History &amp; Methods</div>
+    <h1>Organizations, Leadership <span class="amp">&amp;</span> Justice</h1>
+    <div class="sub">One story: how culture quietly runs the workplace</div>
+    <div class="rule"></div>
+    <div class="meta">Chapter 15 · <b>Cultural Psychology</b> (S. J. Heine) &nbsp;·&nbsp; Prepared for <b>Sezen</b> &nbsp;·&nbsp; Exam Study Edition</div>
+  </div>
+
+  <!-- ====== 0A / 0 BIG PICTURE ====== -->
+  <section id="map">
+    <div class="sec-head"><span class="sec-num">0</span><h2 class="sec-title">The Big Picture — How Everything Connects</h2></div>
+    <p class="sec-kick">Read this page first. The whole chapter is a single dial turning — and everything below hangs off the six branches in this map.</p>
+
+    <!-- MIND MAP SVG -->
+    <div class="mapwrap">
+      <svg class="mindmap" viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mind map of Chapter 15">
+        <defs>
+          <radialGradient id="core" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#2a2410"/><stop offset="100%" stop-color="#171511"/>
+          </radialGradient>
+        </defs>
+        <!-- connectors -->
+        <g fill="none" stroke-width="2.5" opacity=".6">
+          <path d="M500 330 C 360 250, 300 200, 205 150" stroke="var(--b0)"/>
+          <path d="M500 330 C 360 330, 300 330, 195 330" stroke="var(--b1)"/>
+          <path d="M500 330 C 360 410, 300 470, 205 520" stroke="var(--b2)"/>
+          <path d="M500 330 C 640 250, 700 200, 795 150" stroke="var(--b3)"/>
+          <path d="M500 330 C 640 330, 700 330, 805 330" stroke="var(--b4)"/>
+          <path d="M500 330 C 640 410, 700 470, 795 520" stroke="var(--b5)"/>
+        </g>
+        <!-- central -->
+        <circle cx="500" cy="330" r="86" fill="url(#core)" stroke="var(--gold)" stroke-width="2.5"/>
+        <text class="mm-cap" x="500" y="300" text-anchor="middle">central idea</text>
+        <text class="mm-central" x="500" y="328" text-anchor="middle" font-size="20">Culture is the</text>
+        <text class="mm-central" x="500" y="352" text-anchor="middle" font-size="20">operating</text>
+        <text class="mm-central" x="500" y="374" text-anchor="middle" font-size="20">system of work</text>
+
+        <!-- B0 -->
+        <g>
+          <rect x="40" y="116" width="170" height="62" rx="12" fill="#16140d" stroke="var(--b0)" stroke-width="2"/>
+          <text class="mm-branch" x="125" y="142" text-anchor="middle" fill="var(--b0)">Foundations</text>
+          <text class="mm-sub" x="125" y="162" text-anchor="middle">Individualism ↔ Collectivism</text>
+        </g>
+        <!-- B1 -->
+        <g>
+          <rect x="30" y="299" width="170" height="62" rx="12" fill="#0e1716" stroke="var(--b1)" stroke-width="2"/>
+          <text class="mm-branch" x="115" y="325" text-anchor="middle" fill="var(--b1)">Teams &amp; Effort</text>
+          <text class="mm-sub" x="115" y="345" text-anchor="middle">Loafing ↔ Striving · Diversity</text>
+        </g>
+        <!-- B2 -->
+        <g>
+          <rect x="40" y="486" width="170" height="62" rx="12" fill="#1a130d" stroke="var(--b2)" stroke-width="2"/>
+          <text class="mm-branch" x="125" y="512" text-anchor="middle" fill="var(--b2)">Creativity</text>
+          <text class="mm-sub" x="125" y="532" text-anchor="middle">Novelty ↔ Usefulness</text>
+        </g>
+        <!-- B3 -->
+        <g>
+          <rect x="790" y="116" width="178" height="62" rx="12" fill="#13111c" stroke="var(--b3)" stroke-width="2"/>
+          <text class="mm-branch" x="879" y="142" text-anchor="middle" fill="var(--b3)">Leadership</text>
+          <text class="mm-sub" x="879" y="162" text-anchor="middle">GLOBE · culture-match</text>
+        </g>
+        <!-- B4 -->
+        <g>
+          <rect x="800" y="299" width="178" height="62" rx="12" fill="#15170d" stroke="var(--b4)" stroke-width="2"/>
+          <text class="mm-branch" x="889" y="325" text-anchor="middle" fill="var(--b4)">Justice</text>
+          <text class="mm-sub" x="889" y="345" text-anchor="middle">Need · Equality · Equity</text>
+        </g>
+        <!-- B5 -->
+        <g>
+          <rect x="790" y="486" width="178" height="62" rx="12" fill="#0e151c" stroke="var(--b5)" stroke-width="2"/>
+          <text class="mm-branch" x="879" y="512" text-anchor="middle" fill="var(--b5)">Negotiation</text>
+          <text class="mm-sub" x="879" y="532" text-anchor="middle">Compete ↔ Cooperate</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <span class="lbl" style="background:rgba(201,166,70,.15);color:var(--gold)">Central Question</span>
+        <h3>What is being asked?</h3>
+        <p>Through what <i>evidence</i> does culture shape the way organizations actually function — how hard people try in teams, how they create, what they expect of a leader, what they call a fair reward, and whether they bargain to win or to preserve a relationship?</p>
+        <p style="color:var(--ink-soft)">The methods thread (a History &amp; Methods lens): nearly every claim rests on a <b style="color:var(--ink)">cross-cultural comparison</b> — a lab study, a 62-nation survey, an economic game, or a children's game — designed to show that processes once assumed universal are in fact culturally variable.</p>
+      </div>
+      <div class="panel">
+        <span class="lbl" style="background:rgba(79,176,165,.15);color:var(--b1)">Why It Matters</span>
+        <h3>Scientific &amp; practical stakes</h3>
+        <p><b>Scientifically:</b> it challenges the assumption that findings from WEIRD samples generalise, and it shows the reach of one construct — individualism–collectivism — across effort, creativity, leadership, fairness, and conflict.</p>
+        <p><b>Practically:</b> globalisation has filled workplaces with multicultural teams and cross-border negotiations, so reading cultural logic is now a core managerial skill, not an optional courtesy — exactly the lesson eBay learned the hard way.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="lbl" style="background:rgba(154,138,214,.15);color:var(--b3)">Connection to the Broader Field</span>
+      <h3>Where this chapter plugs in</h3>
+      <p>This is applied <b>social and organisational psychology</b> seen through a <b>cross-cultural</b> lens. It reaches back into the rest of the course: group processes and <i>social loafing</i> (social psychology); <i>fairness intuitions</i> (moral psychology, Ch. 12); the <i>independent vs. interdependent self</i> and multicultural identity (Ch. 7–8); <i>display rules</i> for emotions like anger (Ch. 10); and <i>high- vs. low-context communication</i> (Ch. 9). In other words, the chapter is where the abstract dimensions you met earlier are cashed out in the concrete setting of the workplace.</p>
+    </div>
+
+    <!-- THE CONNECTED STORY -->
+    <div class="panel story" style="border-color:var(--gold-dim)">
+      <span class="lbl" style="background:rgba(201,166,70,.15);color:var(--gold)">The Connected Story — read this as one continuous narrative</span>
+      <p class="lead">Everything that follows is one argument, told in six moves.</p>
+      <p>It begins with a <span class="key">failure</span>. eBay built an efficient, anonymous marketplace and conquered the world — then lost China to TaoBao, because it ignored <span class="key">guanxi</span>, the relationship and obligation on which Chinese business runs. That single defeat establishes the thesis for the whole chapter: <b>we do not leave our culture at home when we go to work</b>. And the master dial behind almost every difference is <span class="key">individualism–collectivism</span> — whether a culture centres the independent individual or the interdependent group. Hold that dial; the rest is it turning.</p>
+      <p>Turn it onto <b>teams</b> and you get the first surprise. When effort is invisible, individualists quietly coast — <span class="key">social loafing</span>, proven by a rope that people pulled less hard the more "helpers" they believed were behind them. Collectivists do the opposite: they <span class="key">strive</span> harder in a group than alone — but only with their <i>ingroup</i>. So a "diverse" team is a double-edged sword: more friction, yet more information, and a skilled leader who supplies a shared identity decides which edge wins.</p>
+      <p>That informational edge of diversity leads straight into <b>creativity</b>, and here the dial splits the very definition. A creative idea must be both <span class="key">novel and useful</span>. Individualism, hungry for uniqueness, supplies the novelty and the breakthroughs; collectivism, attentive to the group's goals, supplies the usefulness and the incremental refinements — which is why the West wins Nobel Prizes and Japan wins patents, and why the best creative teams blend both.</p>
+      <p>Creating well requires <b>leading</b> well, and the same dial reshapes what "a good leader" even means — from Lao Tzu's invisible facilitator to America's romanticised hero. The GLOBE project mapped this across 62 nations: a few qualities are wanted everywhere, a few are rejected everywhere, but most are <span class="key">culturally contingent</span>, and the governing rule is that leadership works when the leader's style <b>matches what the culture expects</b>. The tools of influence vary too — logic in the U.S., relationships through guanxi, wasta, jeitinho, and Japan's consensus-building ringi — so the modern <span class="key">global leader</span> cannot impersonate each culture; she keeps a stable kit of cultural knowledge and humility.</p>
+      <p>Leaders must also <b>reward</b> people, and fairness is where the dial cuts deepest. <span class="key">Distributive justice</span> has three faces — need, equality, equity — and which one feels "obviously fair" is a fingerprint of your culture: the West reaches for equity and meritocracy, much of the world for equality or need. Economic games confirm the punchline: everyone has a real fairness motive (people share even with anonymous strangers), but <i>how much</i> they share is cultural.</p>
+      <p>Finally, fairness in motion is <b>negotiation</b> — the grown-up version of a children's <span class="key">marble game</span> in which individualist children competed until they lost everything while collectivist children took turns and cleaned up. Adults repeat it: collectivists negotiate to preserve the relationship, individualists to win; and because each misreads the other's goals, accountabilities and signals, <b>cross-cultural negotiations are the hardest of all</b>. And so the story closes where it opened — back at eBay's mistake — with one lesson: culture is not background noise at work. It is the operating system. Learn to read which one is running, including your own.</p>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 1 — HIGH-YIELD CONCEPTS ====== -->
+  <section id="concepts">
+    <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">High-Yield Exam Concepts</h2></div>
+    <p class="sec-kick">~46 concepts, grouped under the six branches. Each branch opens with a connecting narrative; every card is threaded to the one before it. Click a card to open its definition, example, and a worked exam answer.</p>
+    <div class="controls">
+      <button class="btn" id="expandAll">＋ Expand all</button>
+      <button class="btn" id="collapseAll">－ Collapse all</button>
+    </div>
+    <div id="branches"></div>
+  </section>
+
+  <!-- ====== SECTION 2 — MISTAKES ====== -->
+  <section id="mistakes">
+    <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">Common Student Mistakes</h2></div>
+    <p class="sec-kick">The errors that cost marks — why they happen, and the correct understanding to replace them.</p>
+    <div id="mistakeList"></div>
+  </section>
+
+  <!-- ====== QUICK REFERENCE TABLES ====== -->
+  <section id="tables">
+    <div class="sec-head"><span class="sec-num">＝</span><h2 class="sec-title">Quick-Reference Tables</h2></div>
+    <p class="sec-kick">The comparisons most likely to anchor an exam answer.</p>
+    <div id="tableHost"></div>
+  </section>
+
+  <!-- ====== CHECKLIST ====== -->
+  <section id="checklist">
+    <div class="sec-head"><span class="sec-num">✓</span><h2 class="sec-title">Final Exam Preparation Checklist</h2></div>
+    <p class="sec-kick">Tick each item once you can explain it aloud, from memory, in one connected sentence.</p>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="checkHost"></div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="fq">"Culture is not background noise at work — it is the operating system. Learn to read which one is running, including your own."</div>
+  Theme 4 · Organizations, Leadership &amp; Justice · Connected Study Map · Prepared for Sezen
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const BRANCHES = [
+  {id:"b0", v:"--b0", tag:"Branch 0 · The Spine", name:"Foundations — Culture as Operating System",
+   intro:"Start here: these six ideas are the lens for everything else. The chapter's whole argument is that culture travels into the workplace, and the <b>master dimension</b> that organises the variation is individualism–collectivism. Notice how each concept hands off to the next — the eBay case <i>motivates</i> the claim, individualism–collectivism <i>explains</i> it, and high/low context plus ingroup/outgroup are the <i>finer dials</i> we will reuse in every later branch.",
+   cards:[
+    {t:"Cultural psychology of organizations", def:"The study of how cultural background shapes behaviour at work — teamwork, creativity, leadership, fairness, and negotiation.",
+     ex:"The chapter's organising claim: lab-demonstrated cultural differences also show up in real schools and workplaces.",
+     exp:"It rejects the idea that organisational behaviour is culturally neutral. The same situation (a group task, a bonus to divide, a negotiation) is read differently depending on cultural background.",
+     q:"Why does the author argue cultural differences are not 'confined to laboratory studies'?",
+     a:"Because culture shapes daily life and does not switch off at the workplace door; the chapter shows the same individualism–collectivism effects found in labs reappearing in teams, creativity, leadership, justice and negotiation.",
+     thread:"<b>Opens the whole chapter</b> — this is the thesis the next five branches all serve."},
+    {t:"Individualism – Collectivism", def:"Whether a culture centres the independent individual (individualism) or the interdependent group (collectivism). The master dimension of the chapter.",
+     ex:"Americans (individualist) work hardest alone; Chinese and Israelis (collectivist) work hardest with their ingroup.",
+     exp:"Almost every later contrast — loafing vs. striving, novelty vs. usefulness, equity vs. equality, compete vs. cooperate — is this one dimension expressed in a new domain.",
+     q:"Explain how a single cultural dimension can account for differences in effort, creativity, fairness and negotiation.",
+     a:"Individualism vs. collectivism sets whether the self or the group is primary. Self-primacy produces loafing, novelty-seeking, equity and competition; group-primacy produces striving, usefulness, equality/need and cooperation — so one dimension surfaces repeatedly as different behaviours.",
+     thread:"<b>Builds directly on the central claim</b> — it is the <i>mechanism</i> behind 'culture shapes work'."},
+    {t:"Guanxi (China)", def:"A network of personal connections built on deepening relationships and clear mutual obligation; a favour given is understood to be repaid in future.",
+     ex:"TaoBao gave buyers and sellers chat tools to build guanxi before transacting; eBay's anonymity ignored it.",
+     exp:"More than 'networking' — it assumes ongoing relationship-building and reciprocal duty, and it reappears later as an indirect influence tactic.",
+     q:"Define guanxi and explain why eBay's design clashed with it.",
+     a:"Guanxi is relationship plus mutual obligation. eBay's anonymous, efficiency-first model gave no room to build trust before trading, so Chinese users preferred TaoBao, which enabled relationship-building — costing eBay the market.",
+     thread:"<b>Concrete instance of collectivism</b> — it makes the abstract dimension above tangible, and returns in Branch 3 as influence."},
+    {t:"The eBay–TaoBao case", def:"eBay's failure in China (market share fell 79%→36%, 2003–05, while TaoBao rose 8%→59%) because its anonymous model ignored guanxi.",
+     ex:"In 2006 eBay's CEO flew to Shanghai to announce retreat from China.",
+     exp:"The chapter's opening proof and its closing bookend — cultural knowledge is a business prerequisite, not a nicety.",
+     q:"Use the eBay case to argue that cultural knowledge is a business necessity.",
+     a:"Despite global success, eBay lost the world's largest market to a local rival purely because it misread one cultural need (guanxi). The financial cost shows cultural fluency is a hard prerequisite for success, not an optional extra.",
+     thread:"<b>The evidence that launches the thesis</b> — every later study is another version of this lesson."},
+    {t:"High-context vs Low-context communication", def:"High-context: meaning carried indirectly via shared assumptions and nonverbal cues. Low-context: explicit, direct, logical statements.",
+     ex:"American negotiators (low-context) share information directly; Russian/Japanese (high-context) communicate indirectly and appeal to emotion.",
+     exp:"A finer dial that tracks collectivism and becomes decisive in the negotiation branch.",
+     q:"How does the high/low-context distinction predict negotiating style?",
+     a:"Low-context negotiators state positions plainly and appeal to logic; high-context negotiators rely on indirect cues and emotional appeals. Mismatches cause misreadings, which is one reason cross-cultural negotiations underperform.",
+     thread:"<b>Sets up Branch 5</b> — carry this dial forward to explain negotiation breakdowns."},
+    {t:"Ingroup vs Outgroup", def:"The distinction between one's own group (ingroup) and others (outgroup); decisive for collectivists, whose loyalty is group-specific.",
+     ex:"Chinese/Israeli managers strove harder with an ingroup but performed slightly worse than alone with an outgroup.",
+     exp:"Explains why collectivism is not generic 'team spirit' — it is loyalty to a particular group, and it also shapes how collectivists allocate rewards.",
+     q:"Why is it wrong to call social striving 'general team spirit'?",
+     a:"Striving appears with the ingroup but can reverse with an outgroup. Collectivist effort is therefore conditional on group membership, not a blanket preference for working with others.",
+     thread:"<b>Qualifies collectivism</b> — essential nuance for Branch 1 (striving) and Branch 4 (equality for ingroup, equity for outgroup)."}
+   ]},
+
+  {id:"b1", v:"--b1", tag:"Branch 1 · Effort in Groups", name:"Teams & Effort — Loafing vs. Striving",
+   intro:"Now we apply the dial to its first domain. Because most careers judge you as part of a group, the key question is what a group <i>does</i> to individual effort — and the answer flips on culture. We move from the mechanism (loafing), to its proof (the rope study), to its limits, to its mirror image (striving) and the two studies that demonstrate it, and finally to what happens when the group is culturally <b>mixed</b>.",
+   cards:[
+    {t:"Social loafing", def:"The tendency to exert less effort on a group task when one's individual contribution cannot be identified.",
+     ex:"People pulled a rope less hard as they believed more others were pulling with them.",
+     exp:"Hinges on <i>identifiability</i>: invisibility of effort, not laziness, drives it — and it is more typical of individualist cultures.",
+     q:"Define social loafing and state the condition that produces it.",
+     a:"Social loafing is reduced individual effort in groups; it occurs when individual contributions cannot be singled out, so accountability is lost.",
+     thread:"<b>First application of the dial</b> — the individualist pattern within Branch 1."},
+    {t:"Ingham rope-pulling study (1974)", def:"Classic demonstration of loafing: solo pullers averaged 130 lbs; with (fake) co-pullers, effort fell to 118 (pairs), 107 (three), 101 (six).",
+     ex:"Confederates only pretended to pull, isolating motivation from coordination.",
+     exp:"A methods landmark — by faking the partners, it rules out coordination loss and shows the drop is motivational.",
+     q:"How does the rope-pulling study isolate loafing from mere coordination loss?",
+     a:"Because the 'partners' were confederates who did not actually pull, any drop in the participant's force must reflect reduced motivation, not poor coordination — cleanly demonstrating social loafing.",
+     thread:"<b>Provides the evidence</b> for the concept above — note the methodological trick."},
+    {t:"Limiting factors on loafing", def:"Loafing shrinks on difficult tasks, among friends (vs strangers), and is lower for women than men.",
+     ex:"A challenging task is engaging enough to deter free-riding.",
+     exp:"The unifying theme: when people <i>care about the relationships</i> in the group, they stop coasting — foreshadowing why collectivists strive.",
+     q:"Name two factors that reduce social loafing and the principle uniting them.",
+     a:"Task difficulty and working among friends both reduce loafing; the uniting principle is that caring about the task or the relationships restores motivation to contribute.",
+     thread:"<b>Bridges to striving</b> — 'caring about the group' is exactly the collectivist condition."},
+    {t:"Social striving", def:"Working harder in a group than alone — the mirror image of loafing — common in collectivistic cultures, especially with an ingroup.",
+     ex:"Ninth-grade Chinese children performed 8.7% better in a pair; American peers performed 11.7% worse.",
+     exp:"Directly predicted by the limiting-factors logic: if caring about the group reduces loafing, collectivists (who prioritise the group) should reverse it.",
+     q:"What is social striving and which cultures show it?",
+     a:"Striving is increased effort in a group versus alone, shown by collectivist cultures (e.g., Chinese, Israeli) particularly when working with an ingroup — the opposite of the individualist loafing pattern.",
+     thread:"<b>Contrasts with loafing</b> — same situation, opposite result, because the dial is set differently."},
+    {t:"Gabrenya et al. (1985) children study", def:"Taiwanese vs American children on a listening task: no difference at 6th grade; at 9th grade Americans loafed (−11.7%), Chinese strove (+8.7%).",
+     ex:"Pair vs alone, tones in left/right ear.",
+     exp:"Shows the cultural pattern is partly developmental (emerges by 9th grade) — a methods point about age and socialisation.",
+     q:"What does the Gabrenya study add beyond simply showing loafing vs striving?",
+     a:"It shows the cultural difference is absent in younger children and emerges by ninth grade, implying it is learned through cultural socialisation rather than innate.",
+     thread:"<b>Demonstrates striving</b> in children; the next study shows it in adults at work."},
+    {t:"Earley (1993) managers study", def:"Chinese, Israeli and American managers worked alone, with an ingroup, or with an outgroup. Collectivists performed best with an ingroup; Americans best alone.",
+     ex:"Collectivists did slightly worse with an outgroup than alone.",
+     exp:"Pins striving to the workplace and proves it is ingroup-specific, not general sociability.",
+     q:"Use Earley (1993) to explain why striving is conditional.",
+     a:"Chinese and Israeli managers strove with an ingroup but underperformed with an outgroup relative to working alone, showing collectivist effort depends on who the group members are — not a blanket team preference.",
+     thread:"<b>Confirms the ingroup/outgroup qualifier</b> from Branch 0 in a real managerial setting."},
+    {t:"Cultural diversity as a double-edged sword", def:"Ethnic diversity in teams both harms (friction, stereotyping, low trust, poor cohesion) and helps (more viewpoints → deeper processing, creativity, better problem-solving).",
+     ex:"Frictions tend to decrease over time as teams mature.",
+     exp:"The 'both edges at once' nuance is the high-yield point; the informational benefit is what links forward to creativity.",
+     q:"Evaluate the claim that diverse teams perform better.",
+     a:"Diversity is double-edged: it risks communication breakdown and weak cohesion, but supplies a richer information base that deepens processing and boosts creativity. Net effect depends on leadership and conditions, not diversity alone.",
+     thread:"<b>Complicates the team</b> — and its informational upside is the doorway to Branch 2."},
+    {t:"Managing diverse teams (shared identity & task clarity)", def:"Leaders capture diversity's benefits by giving a strong shared team identity, specifying tasks clearly, valuing both diversity and merit, and considering all perspectives.",
+     ex:"A shared identity makes members see each other as teammates, not ethnic outgroup members.",
+     exp:"Reconciles the two edges: it converts potential outgroup friction into ingroup striving.",
+     q:"What can a leader do to tip a diverse team toward its benefits?",
+     a:"Build a strong shared identity (so members become an ingroup), specify tasks clearly (so cultures interpret them alike), and signal that diversity and merit both matter — turning friction into information advantage.",
+     thread:"<b>Solution to the double-edge</b> — applies the ingroup lever from Branch 0 as a management tool."}
+   ]},
+
+  {id:"b2", v:"--b2", tag:"Branch 2 · Generating Ideas", name:"Creativity & Innovation — Novelty vs. Usefulness",
+   intro:"Diversity's payoff is creativity — so we now turn the dial onto creative work, where it does something elegant: it <b>splits the very definition</b> of a good idea into two halves and assigns one half to each cultural orientation. Follow the chain: define creativity, attach novelty to individualism, usefulness to collectivism, watch it scale up into two innovation styles, and conclude that mixing both is optimal — which loops straight back to the diverse-team advantage from Branch 1.",
+   cards:[
+    {t:"Creativity (Amabile, 1983)", def:"The generation of ideas that are both novel AND useful/appropriate. Both components are required.",
+     ex:"A jelly-and-ladybug hammer is novel but useless; an ordinary steel hammer is useful but not novel.",
+     exp:"The two-part definition is the engine of the whole branch — culture specialises in each half.",
+     q:"State Amabile's definition and explain why a brilliantly original but unworkable idea fails it.",
+     a:"Creativity = novelty + usefulness. An original but unworkable idea satisfies novelty but not appropriateness, so it is not creative; both conditions must hold.",
+     thread:"<b>Defines the domain</b> — the next two cards split this definition along the master dial."},
+    {t:"Novelty–individualism link", def:"The generation of novel ideas is facilitated by individualism, possibly driven by a motivation for uniqueness.",
+     ex:"Westerners prefer novel objects and generate more ideas when primed with individualistic thoughts.",
+     exp:"One half of creativity maps onto the West; even the 'tortured creative genius' pattern is stronger in Western samples.",
+     q:"Why might individualistic cultures excel at novelty?",
+     a:"Individualism rewards uniqueness and standing out, motivating people to generate original, unusual ideas — evidenced by Westerners' preference for novel objects and higher idea output when primed individualistically.",
+     thread:"<b>Takes the 'novelty' half</b> of the definition above and ties it to one pole of the dial."},
+    {t:"Usefulness–collectivism link", def:"Collectivism is associated with generating useful (appropriate) rather than novel ideas, due to concern for the group's goals and social constraints.",
+     ex:"Singaporeans working with others elaborated more on appropriateness but became less original; motivated Koreans produced more useful (not more original) ideas, while motivated Dutch produced more original ones.",
+     exp:"The complementary half — collectivists optimise ideas to fit real constraints.",
+     q:"Why might collectivistic cultures excel at usefulness over novelty?",
+     a:"Concern for others' opinions and group goals orients collectivists toward solutions that fit existing social constraints, producing useful, appropriate ideas — at some cost to originality.",
+     thread:"<b>Takes the 'usefulness' half</b> — the mirror of the previous card."},
+    {t:"Breakthrough vs incremental innovation", def:"Breakthrough = game-changing leaps (favoured by individualism/novelty); incremental = smaller refinements (favoured by collectivism/usefulness).",
+     ex:"Japan leads the world in patents — mostly incremental improvements in IT, telecom and electronics.",
+     exp:"The novelty/usefulness split scaled up to whole economies and firms; even within a country, incremental firms rarely produce breakthroughs.",
+     q:"Explain why Japan can lead in patents yet produce relatively few breakthrough innovations.",
+     a:"Patents largely reward incremental improvements, which collectivist, usefulness-oriented cultures excel at; breakthroughs require the novelty-seeking that individualist cultures foster, so high patent volume coexists with fewer game-changers.",
+     thread:"<b>Scales the two halves up</b> from individuals to innovation systems."},
+    {t:"Multicultural creative advantage", def:"The strongest creative thinking emerges when people are primed with both individualistic and collectivistic ideas, or exposed to multiple cultures.",
+     ex:"Best results when team members were primed with both orientations (Bechtoldt et al., 2012).",
+     exp:"If novelty and usefulness are cultural specialisations, combining cultures supplies both — the deep reason multicultural teams out-create homogeneous ones.",
+     q:"How does this branch explain the creative edge of multicultural teams?",
+     a:"Creativity needs novelty and usefulness; individualist and collectivist cultures each supply one. Blending them gives a team access to both components, so multicultural teams generate more genuinely creative (novel + useful) ideas.",
+     thread:"<b>Resolves the branch</b> and loops back to Branch 1's diversity-as-information benefit."}
+   ]},
+
+  {id:"b3", v:"--b3", tag:"Branch 3 · Guiding People", name:"Leadership & Influence",
+   intro:"Creating well requires leading well — so the dial now reshapes leadership itself. The logic runs: cultures even <i>romanticise</i> leaders to different degrees; the GLOBE project then <b>measures</b> which qualities are universal vs. culturally specific; the organising rule is culture-match; paternalism is a contingent style; and the tools of influence are themselves cultural (logic vs. relationship-based guanxi, wasta, jeitinho, ringi) — leaving the modern global leader to carry portable skills rather than impersonate each culture.",
+   cards:[
+    {t:"Romanticizing leaders", def:"Cultures differ in how much they idealise leaders; Americans romanticise theirs (almost heroically).",
+     ex:"U.S. CEO-to-worker pay exceeds 300:1; many doubted Apple could survive Steve Jobs' death.",
+     exp:"Europeans are more ambivalent, Latin Americans prefer strong/autocratic figures, many Asian cultures prefer a moral role model — establishing that the very value placed on leaders is cultural.",
+     q:"Give evidence that Americans romanticise leaders more than other cultures.",
+     a:"The exceptionally high U.S. CEO-to-average-worker pay ratio (>300:1) and the public doubt about Apple surviving Steve Jobs both reflect attributing organisational success uniquely to a heroic leader.",
+     thread:"<b>Sets up the question</b> the GLOBE project then answers empirically."},
+    {t:"GLOBE project", def:"The largest leadership study: 17,000+ managers, 62 countries, 10 years, identifying universally and culturally specific leadership qualities.",
+     ex:"It sorted qualities into universally desired, universally undesirable, and culturally contingent.",
+     exp:"A methods centrepiece — its scale lets it separate the universal from the culture-bound.",
+     q:"What was the GLOBE project and why is its scale important?",
+     a:"GLOBE surveyed 17,000+ managers across 62 countries over a decade. Its scale allowed it to distinguish leadership qualities valued everywhere from those valued only in particular cultures, giving strong cross-cultural evidence.",
+     thread:"<b>The instrument</b> that turns the previous card's observation into structured findings."},
+    {t:"Universally desired leadership", def:"Charismatic/value-based (inspiring, high standards, firm core beliefs) and team-oriented (team-building, common goals) leadership are valued everywhere.",
+     ex:"Charismatic style prized most in English-speaking countries; team-oriented especially in Latin America.",
+     exp:"Even 'universal' qualities vary in intensity — a subtle but examinable point.",
+     q:"Name the two universally desired GLOBE leadership types.",
+     a:"Charismatic/value-based leadership and team-oriented leadership — valued across cultures, though their emphasis varies (e.g., charismatic most in English-speaking nations, team-oriented most in Latin America).",
+     thread:"<b>First GLOBE category</b> — pair it with its opposite in the next card."},
+    {t:"Universally undesirable traits", def:"Qualities seen everywhere as impediments to leadership: uncooperative, egocentric, irritable, ruthless, dictatorial, and a loner.",
+     ex:"No culture rated these as effective.",
+     exp:"The clean counterpart to the desired set — easy marks if listed precisely.",
+     q:"List the universally undesirable leadership traits from GLOBE.",
+     a:"Being uncooperative, egocentric, irritable, ruthless, dictatorial, and a loner — rejected across all cultures studied.",
+     thread:"<b>Mirror of the previous card</b> — together they bound the 'universal' findings."},
+    {t:"Culturally contingent dimensions", def:"Styles that work in some cultures but not others: humane-oriented, autonomous, participative, self-protective.",
+     ex:"Participative valued in Northern Europe but not the Middle East/North Africa; autonomous valued in Eastern Europe but not Latin America.",
+     exp:"The largest GLOBE category and the one that demands the culture-match principle.",
+     q:"Give two culturally contingent leadership dimensions with a contrasting region for each.",
+     a:"Humane-oriented (valued in Southern Asia, less in Western Europe) and participative (valued in Northern Europe, less in the Middle East/North Africa) — effective only where the culture prizes them.",
+     thread:"<b>Demands</b> the organising rule in the next card."},
+    {t:"Culture-match principle", def:"Effective leadership is achieved when a leader's behaviour matches the leadership style desired within that culture.",
+     ex:"A participative style energises Northern Europe but underwhelms in the Middle East.",
+     exp:"The single rule that ties the GLOBE findings together — likely a short-answer staple.",
+     q:"State GLOBE's organising principle about effective leadership.",
+     a:"Leadership is effective when the leader's behaviour fits the style the surrounding culture expects and values; there is no single universal template, only cultural fit.",
+     thread:"<b>The thesis of the branch</b> — the through-line of all GLOBE cards above."},
+    {t:"Paternalistic leadership", def:"A leader who guides employees' professional and personal lives like a firm but caring parent; repaid with loyalty and deference.",
+     ex:"Effective in Asian, Latin American and Middle Eastern organisations; if it tips into autocracy, loyalty is lost.",
+     exp:"A culturally contingent style in detail — valued where roles of benevolent parent and loyal child are accepted, intrusive in individualist settings.",
+     q:"When does paternalistic leadership succeed and when does it backfire?",
+     a:"It succeeds where both sides accept benevolent-parent/loyal-child roles (Asia, Latin America, Middle East). It backfires in individualist cultures (seen as invading privacy) and when it becomes autocratic, destroying loyalty.",
+     thread:"<b>Concrete case</b> of the culture-match principle."},
+    {t:"Rational persuasion vs indirect influence", def:"Rational persuasion (evidence + reasoned argument) is the American default; cultures where open disagreement threatens hierarchy (e.g., China) prefer indirect influence.",
+     ex:"Chinese managers use gifts, appeals to superiors, third parties, and coalitions to protect 'face' and guanxi.",
+     exp:"Influence tactics, like leadership styles, track the master dial — direct in individualist, relational in collectivist contexts.",
+     q:"Why is rational persuasion relied on less in China than the U.S.?",
+     a:"Rational persuasion can provoke open disagreement that disrupts hierarchy; in China this risks damaging guanxi and face, so managers prefer indirect tactics like third-party appeals and coalition-building.",
+     thread:"<b>Reconnects to guanxi</b> from Branch 0, now as an influence strategy."},
+    {t:"Wasta (Arab world)", def:"'Connections' or 'pull' — influence via a reliable third party, often family or kinship, used to get hired, promoted, or form ties.",
+     ex:"Common in Arab business; constructive in relationships but carries a risk of corruption, so often spoken of negatively.",
+     exp:"A named, region-specific influence concept — high-yield as a definition.",
+     q:"Define wasta and note its ambivalence.",
+     a:"Wasta is influence through trusted (often familial) connections; it builds trust and gets things done, but its potential for favouritism and corruption gives it a negative connotation.",
+     thread:"<b>Parallel to guanxi</b> — same relational logic, different culture."},
+    {t:"Jeitinho (Brazil)", def:"The 'little way out' — creative, pragmatic ways to navigate rigid, often unrealistic rules inherited from colonial bureaucracy.",
+     ex:"Spans favours, bending norms, avoiding conflict with superiors, and (less positively) corruption.",
+     exp:"Shows influence concepts arise from a culture's specific history — here, distant Portuguese colonial rule.",
+     q:"What is jeitinho and what historical condition produced it?",
+     a:"Jeitinho is the Brazilian 'little way out' — pragmatic, creative work-arounds of inflexible rules. It grew from colonial laws imposed from afar that did not fit local reality, prompting creative circumvention.",
+     thread:"<b>Another relational tactic</b> — note the historical-methods angle on its origin."},
+    {t:"Ringi & Nemawashi (Japan)", def:"Ringi: a proposal (from anyone) circulated for agreement/revision until consensus, with the leader's stamp last. Nemawashi: the informal groundwork of building support beforehand.",
+     ex:"Builds deep commitment and fast implementation, but is slow to consider — and poor at producing — truly novel ideas.",
+     exp:"Decision-making as a collectivist, consensus process; note the explicit trade-off (commitment vs novelty), which links back to Branch 2.",
+     q:"Describe the ringi/nemawashi system and one advantage and disadvantage.",
+     a:"A proposal is circulated for consensus (ringi) after informal groundwork (nemawashi), with formal approval last. Advantage: broad commitment and quick implementation. Disadvantage: slow to consider, and consensus rarely yields truly novel ideas.",
+     thread:"<b>Consensus as influence</b> — its weakness at novelty echoes Branch 2's novelty–individualism link."},
+    {t:"Global leader skill set", def:"Skills for managing a multicultural workforce: nonjudgmental, tolerant of ambiguity, flexible, curious about employees' worlds, self-aware, self-confident, optimistic — plus a cosmopolitan mindset and local cultural knowledge.",
+     ex:"A 'chameleon' who fakes each culture would fail; the global leader stays herself but learns them all.",
+     exp:"Synthesises the branch: since styles are culture-bound, the global leader needs portable meta-skills, not impersonation.",
+     q:"Why is the 'chameleon' approach to global leadership unwise, and what replaces it?",
+     a:"Constantly switching personalities is impractical and inauthentic. Instead, global leaders keep a stable kit — cultural knowledge, agility, tolerance of ambiguity, self-awareness — to manage difference without abandoning their own identity.",
+     thread:"<b>Closes the branch</b> by integrating all the culture-specific tactics into one portable role."}
+   ]},
+
+  {id:"b4", v:"--b4", tag:"Branch 4 · Rewarding People", name:"Justice & Fairness",
+   intro:"Leaders must also reward — and fairness is where the dial cuts deepest, because cultures disagree about what 'fair' even means. The chain: distributive justice has three principles (need, equality, equity); these crystallise into meritocracy vs. seniority systems; cross-cultural studies show which principle each culture favours; the just-world belief and income inequality predict that preference; and economic games prove fairness is universal in <i>presence</i> but cultural in <i>degree</i>.",
+   cards:[
+    {t:"Distributive justice", def:"The socially fair and equitable allocation of goods and services, judged by one of three principles: need, equality, or equity.",
+     ex:"How should an instructor distribute a limited number of good grades?",
+     exp:"The umbrella concept; the three principles below are its competing answers.",
+     q:"What is distributive justice and what are its three principles?",
+     a:"Distributive justice is the fair allocation of resources. Its three principles are need (most to those who benefit most), equality (the same to everyone), and equity (in proportion to contribution).",
+     thread:"<b>Opens Branch 4</b> — the next three cards are its three rival principles."},
+    {t:"Principle of need", def:"Direct resources toward those whose circumstances would benefit most.",
+     ex:"Universal health insurance and welfare give more to the needy; Indians favoured the needy worker in Berman et al.",
+     exp:"Common in modern welfare states and among collectivists for ingroup members.",
+     q:"Define the need principle with an example.",
+     a:"The need principle allocates most to those who would benefit most — e.g., welfare and universal health insurance, which channel resources to the needy or unhealthy.",
+     thread:"<b>First principle</b> — contrast it with equity below."},
+    {t:"Principle of equality", def:"Share resources equally among group members (in practice, within constraints such as age or tenure).",
+     ex:"Everyone gets the same annual raise; underpins seniority systems.",
+     exp:"Favoured by collectivistic cultures and union-influenced industries because it protects harmony.",
+     q:"How is the equality principle usually applied in practice?",
+     a:"Rarely as identical pay for all; instead equality is preserved within constraints like age or tenure — e.g., equal raises, so longer-serving staff accumulate more without direct competition.",
+     thread:"<b>Second principle</b> — it becomes the seniority system two cards on."},
+    {t:"Principle of equity", def:"Reward in proportion to contribution; the ratio of inputs (effort/ability) to outputs (reward) is held constant.",
+     ex:"Salespeople paid purely on commission; instructors grading by exam performance.",
+     exp:"Dominant in individualistic Western cultures and the basis of meritocracy.",
+     q:"Define equity and link it to a Western pay practice.",
+     a:"Equity rewards in proportion to contribution, holding input/output ratio constant — e.g., commission-only sales pay, where earnings track output exactly. It dominates Western, individualist compensation.",
+     thread:"<b>Third principle</b> — it becomes meritocracy in the next card."},
+    {t:"Meritocracy vs Seniority system", def:"Meritocracy rewards by equity (output/effort); seniority rewards by equality within constraints (age/tenure).",
+     ex:"The Japan paradox: Japanese workers are among the world's hardest-working yet have more seniority-based pay than U.S. firms.",
+     exp:"Meritocracy motivates but breeds competition; seniority protects harmony but weakens the effort–reward link — yet effort is not lower, defeating the assumption that only merit-pay drives effort.",
+     q:"Explain the Japan paradox.",
+     a:"The assumption that merit-pay is needed for effort is culturally parochial: Japan uses more seniority (equality) pay than the U.S. yet has an exceptionally hard-working workforce, because effort can be driven by collectivist commitment rather than individual reward competition.",
+     thread:"<b>Turns the equality/equity principles into systems</b> — and shows culture moderates their effects."},
+    {t:"Berman et al. (1985) study", def:"Indian and American participants split a bonus between an excellent-but-comfortable worker and an average-but-needy one.",
+     ex:"Americans most favoured the excellent worker (equity); Indians most favoured the needy worker (need).",
+     exp:"The key cross-cultural demonstration that the 'fair' principle differs by culture.",
+     q:"What did Berman et al. (1985) reveal about distributive justice?",
+     a:"Faced with the same dilemma, Americans preferred equity (reward the excellent worker) and Indians preferred need (reward the needy worker), showing the principle people see as fair is culturally shaped.",
+     thread:"<b>Empirical proof</b> that the three principles are culturally ranked differently."},
+    {t:"Just-world belief", def:"The worldview that life is fair and people get what they deserve; stronger in some cultures and predicts preference for equity-based reward.",
+     ex:"Americans hold it more than the French and prefer performance-based payment more.",
+     exp:"A psychological variable that explains <i>why</i> individualists lean to equity.",
+     q:"How does the just-world belief explain a cultural preference for equity?",
+     a:"If you believe people get what they deserve, distributing rewards by performance feels right. Americans hold this belief more strongly than the French and accordingly prefer equity-based pay.",
+     thread:"<b>Explains</b> the equity preference seen in Berman et al."},
+    {t:"Income inequality predictor", def:"The smaller a country's income inequality, the stronger the preference to distribute rewards equally.",
+     ex:"Greater U.S. inequality relates to American students' stronger equity preference vs the French.",
+     exp:"A structural (not just psychological) predictor of fairness attitudes — good for nuance marks.",
+     q:"How does national income inequality relate to fairness preferences?",
+     a:"Lower inequality predicts stronger preference for equal distribution; higher inequality (as in the U.S. vs France) accompanies a stronger preference for equity-based reward.",
+     thread:"<b>Adds a structural cause</b> alongside the just-world belief."},
+    {t:"Economic games & the dictator game", def:"Methods for studying fairness. In the dictator game you may share any of $100 with an anonymous stranger; rational theory predicts giving nothing, yet most people share — often 50–50.",
+     ex:"Played in 12+ societies; the amount shared varies by culture.",
+     exp:"Forces the conclusion that humans have an internalised fairness motive — present universally, but variable in strength.",
+     q:"What do dictator-game results tell us about fairness?",
+     a:"People give money to anonymous strangers despite no benefit, so fairness is a genuine internalised motivation found across cultures; but the amount given varies cross-culturally, so its strength is culturally shaped — universal in presence, cultural in degree.",
+     thread:"<b>Closes Branch 4</b> with the universal-yet-variable verdict, and sets up cooperation in Branch 5."}
+   ]},
+
+  {id:"b5", v:"--b5", tag:"Branch 5 · Fairness in Motion", name:"Cooperation & Negotiation",
+   intro:"Fairness in action becomes cooperation and negotiation — the chapter's final move, and a direct sequel to the fairness branch. The chain: every joint task is zero-sum or non-zero-sum; the marble game shows children's cultural habits of competing vs. cooperating; adults repeat this as adversarial vs. compromise negotiation; and a cluster of modifiers (accountability, anger, communication context) explains why <b>cross-cultural</b> negotiation is hardest — looping us back to the eBay lesson where we began.",
+   cards:[
+    {t:"Zero-sum vs Non-zero-sum", def:"Zero-sum (competitive): one party's gain is the other's loss (chess). Non-zero-sum (cooperative): both can gain (trade).",
+     ex:"Trade is the model of a non-zero-sum, win–win exchange.",
+     exp:"The framing question of the branch — which lens do cultures default to?",
+     q:"Distinguish zero-sum from non-zero-sum exchanges.",
+     a:"In zero-sum exchanges one side's gain equals the other's loss (e.g., chess), supporting competition; in non-zero-sum exchanges both can benefit (e.g., trade), supporting cooperation.",
+     thread:"<b>Frames Branch 5</b> — the marble game tests which framing children adopt."},
+    {t:"Madsen marble game (1971)", def:"Two children must take turns to win marbles; if both pull at once the marble is lost to both. Pure cooperation wins all; competition wins nothing.",
+     ex:"After training, Mexican 7–8-year-olds scored a perfect 10; older U.S. children kept competing and lost marbles.",
+     exp:"A vivid demonstration that competition/cooperation are partly cultural habits — and that U.S. competitiveness grew with age and overrode self-interest.",
+     q:"What is striking about older American children's behaviour in the marble game?",
+     a:"Even after being shown that competing cost them every marble, older U.S. children kept competing — their culturally trained competitive drive overrode their own self-interest, while collectivist (Mexican) children readily cooperated.",
+     thread:"<b>Behavioural evidence</b> for the zero/non-zero framing, replicated with Blackfoot and kibbutz children."},
+    {t:"Adversarial vs Compromise strategies", def:"Adversarial: ignore the other side, press only your cause (threats, accusations, escalation). Compromise: propose mutually satisfying solutions or use a mediator.",
+     ex:"Two opposing lawyers exemplify the adversarial mode.",
+     exp:"The adult version of the marble game: collectivists tend to compromise, individualists to confront.",
+     q:"Contrast the two negotiation strategies and predict the cultural lean.",
+     a:"Adversarial strategies polarise and seek victory; compromise strategies seek mutual satisfaction. Collectivists lean to compromise (preserving the relationship); individualists more readily use adversarial tactics (distributing resources).",
+     thread:"<b>Adult parallel</b> of the marble game's competition/cooperation split."},
+    {t:"Cultural negotiating strategies (Leung)", def:"Collectivists (Japan, Spain) were more likely to comply and seek compromise than individualists (Canada, Netherlands), because managing relationships is central.",
+     ex:"Collectivists prefer negotiating with people they already have relationships with, to preserve harmony.",
+     exp:"Direct evidence that the marble-game pattern persists into adult, real negotiation.",
+     q:"Summarise Leung et al.'s finding on culture and negotiation.",
+     a:"People from collectivistic cultures complied and compromised more than those from individualistic cultures, because preserving relationships is a central concern — confirming collectivists negotiate cooperatively and individualists competitively.",
+     thread:"<b>Confirms</b> the strategy split above with adult data."},
+    {t:"Accountability differences", def:"East Asian negotiators answer to bosses, allied firms, government and society; American negotiators answer to fewer parties and decide more independently.",
+     ex:"Americans have even doubted whether cross-cultural opponents can decide autonomously.",
+     exp:"A structural modifier rooted in Confucian webs of obligation that complicates cross-cultural deals.",
+     q:"How do accountability differences complicate cross-cultural negotiation?",
+     a:"East Asian negotiators represent many stakeholders and cannot always decide alone, while Americans decide more independently; the mismatch causes frustration and misjudged expectations on both sides.",
+     thread:"<b>First modifier</b> of why cross-cultural negotiation is hard."},
+    {t:"Anger & apology in negotiation", def:"Expressing anger can win concessions from American negotiators but yields fewer from East Asians, who often see direct anger as inappropriate; East Asians more often use apology to restore trust.",
+     ex:"The same anger display produces opposite effects across cultures (display rules, Ch. 10).",
+     exp:"Shows a tactic validated on WEIRD samples does not generalise — a key methods caution.",
+     q:"Why can the same display of anger help one negotiator and hurt another?",
+     a:"Cultural display rules differ: Americans may read anger as toughness and concede, while East Asians see direct anger as inappropriate and concede less; East Asians instead use apology to rebuild trust.",
+     thread:"<b>Second modifier</b> — connects to emotion display rules from earlier in the course."},
+    {t:"Communication context in negotiation (Adair)", def:"Low-context cultures (U.S.) share information directly and appeal to logic; high-context cultures (Russia, Japan) share indirectly and appeal to emotion.",
+     ex:"Where honour is valued (e.g., Egypt), honour-based appeals are most effective.",
+     exp:"Re-applies the high/low-context dial from Branch 0 to negotiation behaviour.",
+     q:"How does communication context shape negotiation?",
+     a:"Low-context negotiators state information explicitly and reason logically; high-context negotiators convey it indirectly and appeal to emotion and sympathy. Misaligned styles cause misunderstanding.",
+     thread:"<b>Third modifier</b> — directly reuses the high/low-context concept from Foundations."},
+    {t:"Cross-cultural negotiation penalty (Brett & Okumura)", def:"Two same-culture teams reach higher joint outcomes than a mixed (e.g., American–Japanese) pairing; people also hold incorrect preconceptions about the other culture.",
+     ex:"Mixed pairs struggle to figure out what the other side is trying to accomplish.",
+     exp:"The summative finding: misreading goals, accountabilities and signals makes cross-cultural negotiation less successful for both sides.",
+     q:"Why are cross-cultural negotiations less successful than within-culture ones?",
+     a:"Because each side misreads the other's goals, accountabilities and signals and carries inaccurate preconceptions; same-culture pairs share these understandings and reach higher joint outcomes, so mixed pairs underperform for both.",
+     thread:"<b>Closes the chapter</b> — and returns us to eBay's opening lesson about reading culture."}
+   ]}
+];
+
+const MISTAKES = [
+  {m:"Treating cultures as fixed national stereotypes ('the Chinese always…').",
+   why:"Students convert dimensions into rigid traits, forgetting the chapter's repeated qualifiers (task type, ingroup vs outgroup, conditions a leader can shape).",
+   fix:"Use individualism–collectivism as a <b>dimension that interacts with the situation</b>, not a national essence. Striving needs an ingroup; diversity needs a shared identity; effects are conditional."},
+  {m:"Confusing social loafing with social striving (or thinking groups always reduce effort).",
+   why:"Both involve groups, so students blur them; many assume groups universally cause loafing.",
+   fix:"Loafing = <b>less</b> effort when individual input is hidden (individualist default). Striving = <b>more</b> effort in a group than alone (collectivist, ingroup). Same situation, opposite result, set by culture."},
+  {m:"Reducing creativity to novelty alone.",
+   why:"Everyday language equates 'creative' with 'original', so usefulness gets dropped.",
+   fix:"Creativity = novelty <b>AND</b> usefulness (Amabile). An original but unworkable idea is not creative; collectivist cultures specialise in the usefulness half."},
+  {m:"Mixing up the three justice principles (need / equality / equity).",
+   why:"'Equality' and 'equity' sound alike and are easily swapped.",
+   fix:"Equality = the <b>same</b> for everyone (within constraints); equity = proportional to <b>contribution</b>; need = most to those who <b>benefit most</b>. Equity ≠ equality."},
+  {m:"Assuming merit-pay is the only way to motivate effort.",
+   why:"Equity feels intuitively motivating to students from individualist contexts.",
+   fix:"The <b>Japan paradox</b>: seniority (equality) pay coexists with extreme effort. Effort can flow from collectivist commitment, not only individual reward competition."},
+  {m:"Believing diversity is simply 'good for teams'.",
+   why:"Students remember the positive headline and drop the costs.",
+   fix:"Diversity is a <b>double-edged sword</b>: friction and information both rise. Leadership (shared identity, clear tasks) decides the net effect."},
+  {m:"Thinking GLOBE found one universal 'best leader'.",
+   why:"The universally desired categories are memorable, so the contingent category gets ignored.",
+   fix:"Most dimensions are <b>culturally contingent</b>; GLOBE's rule is culture-match, not a single template. Only two styles are universally desired and one trait-cluster universally rejected."},
+  {m:"Reading the dictator game as proof people are selfish (or purely altruistic).",
+   why:"Students over-apply the 'rational' prediction or over-romanticise the sharing.",
+   fix:"Rational theory predicts giving nothing; people actually share (often 50–50), proving a real fairness motive — <b>universal in presence, variable in degree</b> across cultures."},
+  {m:"Calling social striving 'general team spirit'.",
+   why:"It looks like simply enjoying group work.",
+   fix:"Striving is <b>ingroup-specific</b>; with an outgroup, collectivists can perform <b>worse</b> than alone (Earley, 1993)."},
+  {m:"Confusing guanxi, wasta and jeitinho.",
+   why:"All are relationship-based influence concepts from different regions.",
+   fix:"<b>Guanxi</b> = China, reciprocal obligation networks; <b>wasta</b> = Arab world, influence via trusted/family connections; <b>jeitinho</b> = Brazil, creative work-arounds of rigid rules."}
+];
+
+const TABLES = [
+  {cap:"Master Dial — Individualism vs Collectivism across every branch",
+   head:["Domain","Individualistic cultures","Collectivistic cultures"],
+   rows:[
+     ["Effort in groups","Social loafing (coast when unseen)","Social striving (with the ingroup)"],
+     ["Creativity","Novelty · breakthrough innovation","Usefulness · incremental innovation"],
+     ["Leadership influence","Rational persuasion (direct)","Relationship-based (guanxi, indirect)"],
+     ["Justice principle","Equity · meritocracy · just-world belief","Equality / need · seniority"],
+     ["Communication","Low-context (explicit, logical)","High-context (indirect, emotional)"],
+     ["Negotiation","Adversarial · negotiate to win","Compromise · preserve the relationship"]
+   ]},
+  {cap:"Three Principles of Distributive Justice",
+   head:["Principle","Rule","Who tends to favour it"],
+   rows:[
+     ["Need","Most to those who benefit most","Welfare states; collectivists (ingroup)"],
+     ["Equality","The same for all (within constraints)","Collectivist cultures; seniority systems"],
+     ["Equity","Proportional to contribution","Individualist West; meritocracy"]
+   ]},
+  {cap:"GLOBE — Three Categories of Leadership Quality",
+   head:["Category","Examples","Note"],
+   rows:[
+     ["Universally desired","Charismatic/value-based; team-oriented","Intensity still varies by region"],
+     ["Universally undesirable","Uncooperative, egocentric, irritable, ruthless, dictatorial, loner","Rejected everywhere"],
+     ["Culturally contingent","Humane, autonomous, participative, self-protective","Effective only on culture-match"]
+   ]},
+  {cap:"Culture-Specific Influence & Decision Concepts",
+   head:["Concept","Culture","Meaning"],
+   rows:[
+     ["Guanxi","China","Reciprocal obligation networks; relationships before transactions"],
+     ["Wasta","Arab world","Influence via trusted/family connections ('pull')"],
+     ["Jeitinho","Brazil","'Little way out' — creative work-arounds of rigid rules"],
+     ["Ringi / Nemawashi","Japan","Consensus proposal + informal groundwork before approval"]
+   ]},
+  {cap:"Key Studies at a Glance (methods focus)",
+   head:["Study","Method","Take-away"],
+   rows:[
+     ["Ingham et al. (1974)","Rope-pull with fake co-pullers","Isolates social loafing as motivational"],
+     ["Gabrenya et al. (1985)","Taiwanese vs U.S. children, listening task","Loafing/striving difference emerges by 9th grade"],
+     ["Earley (1993)","Managers: alone / ingroup / outgroup","Striving is ingroup-specific"],
+     ["GLOBE (House et al., 2004)","62 countries, 17,000+ managers","Universal vs culturally contingent leadership"],
+     ["Berman et al. (1985)","India vs U.S., bonus dilemma","Equity (U.S.) vs need (India)"],
+     ["Dictator game","Share $100 with a stranger","Fairness universal in presence, variable in degree"],
+     ["Madsen (1971)","Marble cooperation game, Mexico vs U.S.","Cooperation vs competition is partly cultural"],
+     ["Brett & Okumura (1998)","Within- vs cross-culture negotiation","Cross-cultural pairs reach lower joint outcomes"]
+   ]}
+];
+
+const CHECKLIST = [
+  "Explain the eBay–TaoBao case and define guanxi in one sentence.",
+  "State the master dimension (individualism–collectivism) and trace it through all five later branches.",
+  "Distinguish social loafing from social striving and give the condition for each.",
+  "Describe the Ingham rope-pulling study and why the confederates matter methodologically.",
+  "Explain why diversity is a double-edged sword and what a leader does to tip the balance.",
+  "Give Amabile's two-part definition of creativity and map novelty/usefulness onto the dial.",
+  "Explain breakthrough vs incremental innovation and the Japan-patents example.",
+  "Argue why multicultural teams have a creative edge.",
+  "Name GLOBE's three categories and state the culture-match principle.",
+  "Define paternalistic leadership and its success/failure conditions.",
+  "Distinguish guanxi, wasta, jeitinho and ringi/nemawashi.",
+  "Describe the global-leader skill set and why the 'chameleon' fails.",
+  "Define the three justice principles and tell equity from equality.",
+  "Explain the Japan paradox (seniority pay + high effort).",
+  "Summarise Berman et al. (1985) and what it proves.",
+  "Link the just-world belief and income inequality to equity preference.",
+  "Interpret the dictator game: fairness universal in presence, variable in degree.",
+  "Contrast zero-sum and non-zero-sum and explain the marble game result.",
+  "Contrast adversarial vs compromise negotiation and the cultural lean.",
+  "Explain why cross-cultural negotiations underperform (accountability, anger, context).",
+  "Deliver the connected story of the whole chapter in 4–5 sentences, opening and closing on eBay."
+];
+
+/* ============ RENDER ============ */
+function el(tag, cls, html){const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+const host = document.getElementById('branches');
+let n=0;
+BRANCHES.forEach(br=>{
+  const sec = el('div','branch'); sec.id=br.id;
+  sec.style.setProperty('--bc',`var(${br.v})`);
+  sec.style.setProperty('--bc-faint',`color-mix(in srgb, var(${br.v}) 16%, transparent)`);
+  const head = el('div','branch-head',`<div class="tag">${br.tag}</div><h3>${br.name}</h3>`);
+  sec.appendChild(head);
+  sec.appendChild(el('div','branch-intro',br.intro));
+  const bodyEl = el('div','branch-body');
+  br.cards.forEach(c=>{
+    n++;
+    const card = el('div','card');
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="badge">${n}</span>
+        <span class="card-title">${c.t}</span>
+        <span class="toggle">+</span>
+      </div>
+      <div class="card-def"><span class="deflbl">Def</span>${c.def}</div>
+      <div class="card-body">
+        <div class="field"><div class="fl">Explanation</div><div class="ft">${c.exp}</div></div>
+        <div class="field"><div class="fl">Example</div><div class="ft">${c.ex}</div></div>
+        <div class="exam">
+          <div class="ql">Exam application — how it could appear</div>
+          <div class="q">${c.q}</div>
+          <div class="al">Model answer</div>
+          <div class="a">${c.a}</div>
+        </div>
+        <div class="thread"><span class="arr">↳</span><span class="tt">${c.thread}</span></div>
+      </div>`;
+    card.querySelector('.card-head').addEventListener('click',()=>card.classList.toggle('open'));
+    bodyEl.appendChild(card);
+  });
+  sec.appendChild(bodyEl);
+  host.appendChild(sec);
+});
+
+const ml = document.getElementById('mistakeList');
+MISTAKES.forEach((m,i)=>{
+  ml.appendChild(el('div','mcard',
+    `<div class="mhead"><span class="x">✕</span><span>Mistake ${i+1}: ${m.m}</span></div>
+     <div class="mrow why"><span class="ml">Why it happens</span><span class="mt">${m.why}</span></div>
+     <div class="mrow fix"><span class="ml">Correct understanding</span><span class="mt">${m.fix}</span></div>`));
+});
+
+const th = document.getElementById('tableHost');
+TABLES.forEach(t=>{
+  let rows = t.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  let head = `<tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>`;
+  th.appendChild(el('div','tbl-scroll',
+    `<table><caption>${t.cap}</caption><thead>${head}</thead><tbody>${rows}</tbody></table>`));
+});
+
+const ch = document.getElementById('checkHost');
+const bar = document.getElementById('bar');
+let done=0;
+CHECKLIST.forEach((c,i)=>{
+  const row = el('div','chk',`<span class="box"></span><span class="ctxt">${c}</span>`);
+  row.addEventListener('click',()=>{
+    row.classList.toggle('done');
+    done = ch.querySelectorAll('.chk.done').length;
+    bar.style.width = (done/CHECKLIST.length*100)+'%';
+  });
+  ch.appendChild(row);
+});
+
+document.getElementById('expandAll').addEventListener('click',()=>document.querySelectorAll('.card').forEach(c=>c.classList.add('open')));
+document.getElementById('collapseAll').addEventListener('click',()=>document.querySelectorAll('.card').forEach(c=>c.classList.remove('open')));
+</script>
+</body>
+</html>
